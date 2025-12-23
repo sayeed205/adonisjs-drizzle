@@ -6,7 +6,7 @@ const Users = pgTable('users', {
   email: varchar({ length: 254 }).notNull().unique(),
   password: varchar().notNull(),
 
-  updated_at: timestamp(),
+  updated_at: timestamp().$onUpdate(() => new Date()),
   created_at: timestamp().defaultNow().notNull(),
   deleted_at: timestamp(),
 })
