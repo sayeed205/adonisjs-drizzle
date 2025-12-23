@@ -5,7 +5,7 @@
 }}}
 import { pgTable, integer, timestamp } from 'drizzle-orm/pg-core'
 
-const users = pgTable('{{tableName}}', {
+const {{schemaName}} = pgTable('{{tableName}}', {
   id: integer().primaryKey().generatedAlwaysAsIdentity({ startWith: 1 }),
 
   updated_at: timestamp(),
@@ -13,4 +13,4 @@ const users = pgTable('{{tableName}}', {
   deleted_at: timestamp(),
 })
 
-export default {{tableName}}
+export default {{schemaName}}
