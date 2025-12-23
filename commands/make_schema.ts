@@ -15,9 +15,8 @@ export default class MakeSchema extends BaseCommand {
   async run() {
     const schemaPath = 'app/schemas'
     const fileName = this.name.split('/').pop()!
-    const tableName = string.snakeCase(fileName)
+    const tableName = string.pluralize(string.snakeCase(fileName))
 
-    // this.app.makePath()
     const codemods = await this.createCodemods()
     await codemods.makeUsingStub(this.app.commandsPath('stubs'), 'make/schema.stub', {
       filePath: schemaPath + '/' + this.name + '.ts',
