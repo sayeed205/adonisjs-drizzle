@@ -23,6 +23,7 @@ import {
 } from '~/components/ui/dropdown-menu'
 import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar'
 import useUser from '~/hooks/use-user'
+import { ThemeToggle } from '~/components/theme-toggle'
 
 export default function Home() {
   const user = useUser()!
@@ -46,6 +47,7 @@ export default function Home() {
               <span>AdonisJS Starter</span>
             </div>
             <div className="flex gap-2">
+              <ThemeToggle />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Avatar className="h-8 w-8 cursor-pointer">
@@ -111,13 +113,13 @@ export default function Home() {
               </h1>
 
               <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-10 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-                A project demonstration showcasing AdonisJS 6, Inertia, React, and Prisma. Explore
+                A project demonstration showcasing AdonisJS 6, Inertia, React, and Drizzle. Explore
                 the codebase to see how it all fits together.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
                 <a
-                  href="https://github.com/sayeed205/adonisjs-prisma"
+                  href="https://github.com/sayeed205/adonisjs-drizzle"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-base font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:scale-105"
@@ -178,8 +180,8 @@ const features = [
   },
   {
     icon: <Database className="h-6 w-6" />,
-    title: 'Prisma ORM',
-    description: 'Next-generation Node.js and TypeScript ORM. Type-safe database access made easy.',
+    title: 'Drizzle ORM',
+    description: 'Next-generation TypeScript ORM. Type-safe database access made easy.',
   },
   {
     icon: <Zap className="h-6 w-6" />,
